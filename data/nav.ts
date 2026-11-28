@@ -41,7 +41,7 @@ export interface SocialLink {
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'GitHub — vanloc1808', href: 'https://github.com/vanloc1808' },
-  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=vanloc1808' },
+  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=en&user=39z1A1IAAAAJ' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/vanloc1808' },
   { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/vanloc1808' },
   { label: 'Facebook', href: 'https://facebook.com/vanloc1808' },
