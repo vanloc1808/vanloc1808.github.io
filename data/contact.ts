@@ -20,7 +20,7 @@ export const contactChannels: ContactChannel[] = [
     platform: 'Google Scholar',
     handle: 'Van-Loc Nguyen',
     note: 'Full publication list with citation counts',
-    href: 'https://scholar.google.com/citations?user=vanloc1808',
+    href: 'https://scholar.google.com/citations?hl=en&user=39z1A1IAAAAJ',
   },
   {
     platform: 'LinkedIn',

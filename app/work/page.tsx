@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PROJECT_GROUPS, projects } from '@/data/projects';
 import { SOCIAL_LINKS } from '@/data/nav';
+import LegacyHashRedirect from '@/components/LegacyHashRedirect';
 import SubNav from '@/components/SubNav';
 import { LineRow, ProjectCard } from '@/components/display';
 import { Button, PageHeader, Section, Tag } from '@/components/ui';
@@ -15,9 +16,6 @@ export const metadata: Metadata = {
 };
 
 const GITHUB = SOCIAL_LINKS.find((l) => l.label.startsWith('GitHub'))!.href;
-
-/* Publications used to live at /work#publications; send old links on. */
-const LEGACY_ANCHOR = `if (location.hash === '#publications') location.replace('/research');`;
 
 const SECTION_TITLES: Record<string, string> = {
   live: 'Running in production',
@@ -40,7 +38,7 @@ export default function WorkPage() {
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: LEGACY_ANCHOR }} />
+      <LegacyHashRedirect />
       <PageHeader
         name="Work"
         title={<em>Work</em>}

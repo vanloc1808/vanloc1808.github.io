@@ -102,15 +102,22 @@ function PaperMeta({ p }: { p: Publication }) {
   );
 }
 
-function PaperTitle({ p }: { p: Publication }) {
+function PaperTitle({ p, linked }: { p: Publication; linked?: boolean }) {
+  const title = p.titleAbbrev ? (
+    <>
+      <em>{p.titleAbbrev}</em>: {p.titleRest}
+    </>
+  ) : (
+    p.titleRest
+  );
   return (
     <h3 className="vl-paper__title">
-      {p.titleAbbrev ? (
-        <>
-          <em>{p.titleAbbrev}</em>: {p.titleRest}
-        </>
+      {linked && p.href ? (
+        <a href={p.href} target="_blank" rel="noopener noreferrer">
+          {title}
+        </a>
       ) : (
-        p.titleRest
+        title
       )}
     </h3>
   );
@@ -122,7 +129,7 @@ export function PaperRow({ p }: { p: Publication }) {
     <article className="vl-paper" id={paperId(p)}>
       <PaperMeta p={p} />
       <div>
-        <PaperTitle p={p} />
+        <PaperTitle p={p} linked />
         <Authors names={p.authors} equal={p.equalContribution} />
         <p className="vl-paper__tldr">{p.tldr}</p>
         {p.award && (
