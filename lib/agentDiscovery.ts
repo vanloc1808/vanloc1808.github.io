@@ -6,7 +6,7 @@ export const DISCOVERY_CACHE_CONTROL =
 
 export const AGENT_SKILL_PATH = '/.well-known/agent-skills/site-profile/SKILL.md';
 export const AGENT_SKILL_DIGEST =
-  'sha256:082b2e0653c325327d61edc5707ec4e939f7fc91672c4bbec6bda085d18dd637';
+  'sha256:4d6c83a98adeac57ce836dade545935c210d0825e0f135b02fa812d73acd68f3';
 
 const MCP_PROTOCOL_VERSION = '2025-06-18';
 
@@ -142,7 +142,7 @@ export function openApiDocument() {
       title: 'nguyenvanloc.com public content API',
       version: '1.0.0',
       description:
-        'Read-only machine-readable routes for the public portfolio, profile, projects, publications, journal, and contact pages.',
+        'Read-only machine-readable routes for the public portfolio, profile, projects, publications, activities, journal, and contact pages.',
     },
     servers: [{ url: SITE_URL }],
     paths: {
@@ -267,7 +267,7 @@ export function mcpServerCard() {
       },
     },
     description:
-      'Read-only MCP surface for public portfolio Markdown, LLM text exports, projects, publications, journal, and contact information.',
+      'Read-only MCP surface for public portfolio Markdown, LLM text exports, projects, publications, activities, journal, and contact information.',
   } as const;
 }
 

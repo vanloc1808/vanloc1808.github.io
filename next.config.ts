@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
  * Pages served as both HTML and Markdown. Keep in sync with
  * `PAGES` in `lib/agent.ts` and the `*.md` route handlers.
  */
-const PAGE_PATHS = ["/", "/work", "/research", "/experience", "/about", "/journal", "/contact"];
+const PAGE_PATHS = ["/", "/work", "/research", "/activities", "/experience", "/about", "/journal", "/contact"];
 
 const DISCOVERY_LINK_HEADER = [
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',

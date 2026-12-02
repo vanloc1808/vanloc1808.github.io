@@ -188,9 +188,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: var(--s-2) 0; position: relative; transition: color 150ms ease;
 }
 .vl-nav a, .vl-btn--quiet { white-space: nowrap; }
-@media (min-width: 981px) and (max-width: 1240px) {
+@media (min-width: 981px) and (max-width: 1320px) {
   .vl-nav { gap: var(--s-4); }
   .vl-nav a { font-size: 11px; letter-spacing: 0.1em; }
+}
+/* Just above the stacked mobile masthead the eight links still need to fit on one row. */
+@media (min-width: 981px) and (max-width: 1080px) {
+  .vl-masthead__inner { gap: var(--s-4); }
+  .vl-nav { gap: var(--s-3); }
+  .vl-nav a { letter-spacing: 0.06em; }
 }
 .vl-nav a:hover { color: var(--fg); }
 .vl-nav a[aria-current="page"] { color: var(--accent-text); }

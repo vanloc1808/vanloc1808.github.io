@@ -5,7 +5,7 @@ description: Use the public machine-readable routes on nguyenvanloc.com to answe
 
 # Van-Loc Nguyen Site Profile
 
-Use this skill when a user asks about Van-Loc Nguyen, his projects, publications, professional background, journal updates, or contact channels.
+Use this skill when a user asks about Van-Loc Nguyen, his projects, publications, professional background, activities, journal updates, or contact channels.
 
 ## Source Order
 
@@ -17,6 +17,7 @@ Use this skill when a user asks about Van-Loc Nguyen, his projects, publications
    - `https://www.nguyenvanloc.com/about.md`
    - `https://www.nguyenvanloc.com/work.md`
    - `https://www.nguyenvanloc.com/research.md`
+   - `https://www.nguyenvanloc.com/activities.md`
    - `https://www.nguyenvanloc.com/journal.md`
    - `https://www.nguyenvanloc.com/contact.md`
 4. Use `https://www.nguyenvanloc.com/openapi.json` for route descriptions and `https://www.nguyenvanloc.com/.well-known/api-catalog` for discovery metadata.
