@@ -12,6 +12,7 @@ import { FOOTPRINTS, SITE, SOCIAL_LINKS } from '@/data/nav';
 import { PROJECT_GROUPS, projects, type Tag } from '@/data/projects';
 import { peerReviewed, preprints, publications, type Publication } from '@/data/publications';
 import { journalEntries } from '@/data/journal';
+import { ACTIVITY_GROUPS, activityEntries } from '@/data/activities';
 import { contactChannels, contactInfo } from '@/data/contact';
 import { experienceEntries } from '@/data/experience';
 import { educationEntries } from '@/data/education';
@@ -27,7 +28,7 @@ const SITE_DESCRIPTION =
 /* ── Pages registry ──────────────────────────────────────── */
 
 export interface PageMeta {
-  slug: 'index' | 'work' | 'research' | 'experience' | 'about' | 'journal' | 'contact';
+  slug: 'index' | 'work' | 'research' | 'activities' | 'experience' | 'about' | 'journal' | 'contact';
   /** HTML route. */
   path: string;
   /** Markdown route. */
@@ -65,6 +66,15 @@ export const PAGES: PageMeta[] = [
     description: 'Peer-reviewed papers on generative editing, multimodal retrieval and media authenticity, and the challenges they won.',
     changeFrequency: 'weekly',
     priority: 0.9,
+  },
+  {
+    slug: 'activities',
+    path: '/activities',
+    md: '/activities.md',
+    title: 'Activities — Van-Loc Nguyen',
+    description: 'Reviewing, hackathons and community work outside the day job.',
+    changeFrequency: 'monthly',
+    priority: 0.7,
   },
   {
     slug: 'experience',
@@ -294,6 +304,27 @@ function buildResearch(): string {
   return out.join('\n\n') + '\n';
 }
 
+function buildActivities(): string {
+  const out: string[] = [frontMatter('Activities — Van-Loc Nguyen', page('activities').description)];
+
+  for (const g of ACTIVITY_GROUPS) {
+    const items = activityEntries.filter((a) => a.kind === g.id);
+    if (items.length === 0) continue;
+    out.push(
+      `## ${g.label}\n\n` +
+        items
+          .map((a) => {
+            const host = a.hostHref ? `[${a.host}](${a.hostHref})` : a.host;
+            const desc = a.descHtml ? `\n\n${htmlToMarkdown(a.descHtml)}` : '';
+            return `### ${a.role} — ${a.name}\n${a.period} · ${host} · ${a.location}${desc}`;
+          })
+          .join('\n\n')
+    );
+  }
+
+  return out.join('\n\n') + '\n';
+}
+
 function buildJournal(): string {
   const out: string[] = [frontMatter('Journal — Van-Loc Nguyen', page('journal').description)];
   out.push(
@@ -327,6 +358,7 @@ const BUILDERS: Record<PageMeta['slug'], () => string> = {
   index: buildIndex,
   work: buildWork,
   research: buildResearch,
+  activities: buildActivities,
   experience: buildExperience,
   about: buildAbout,
   journal: buildJournal,

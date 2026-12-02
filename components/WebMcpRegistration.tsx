@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-const PAGE_OPTIONS = ['index', 'background', 'work', 'journal', 'contact'] as const;
+const PAGE_OPTIONS = ['index', 'background', 'work', 'activities', 'journal', 'contact'] as const;
 
 type ModelContext = {
   provideContext?: (context: unknown) => void | Promise<void>;

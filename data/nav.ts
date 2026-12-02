@@ -14,6 +14,7 @@ export const NAV_LINKS: NavLink[] = [
   { href: '/experience', label: 'Experience & Education' },
   { href: '/work', label: 'Work' },
   { href: '/research', label: 'Research' },
+  { href: '/activities', label: 'Activities' },
   { href: '/about', label: 'About' },
   { href: '/journal', label: 'Journal' },
   { href: '/contact', label: 'Contact' },
