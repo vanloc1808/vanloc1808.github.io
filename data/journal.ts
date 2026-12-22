@@ -27,6 +27,12 @@ export interface JournalEntry {
 
 export const journalEntries: JournalEntry[] = [
   {
+    date: 'Dec 21, 2026',
+    kind: 'Milestone',
+    headHtml: 'Successfully defended Master\' thesis with title \'Securing Digital Media through Deep Semantic Understanding and Analysis\'',
+    where: 'HCMUS · VN',
+  },
+  {
     date: 'Dec 2, 2026',
     kind: 'Event',
     headHtml: 'Organized the 2027 Olympia Contest at Le Quy Don High School for the Gifted, Ho Chi Minh City, Vietnam.',
