@@ -21,13 +21,13 @@ export interface EducationEntry {
 export const educationEntries: EducationEntry[] = [
   {
     timelineLabel: 'HCMUS · MSc, AI',
-    period: 'Dec 2024 — Present',
+    period: 'Dec 2024 — Dec 2026',
     institution: 'University of Science, Vietnam National University Ho Chi Minh City',
     location: 'Ho Chi Minh City, Vietnam',
     degree: 'Master of Science in Computer Science',
     degreeEmphasis: 'majoring in Artificial Intelligence',
     descHtml:
-      'Pursuing research in computer vision and generative models under <a href="https://www.fit.hcmus.edu.vn/~tmtriet/" target="_blank" rel="noopener noreferrer">Assoc.&nbsp;Prof. Minh-Triet Tran</a>. Current thesis focuses on zero-shot object removal and multi-object reasoning for video.',
+      'Pursuing research in computer vision and generative models under <a href="https://www.fit.hcmus.edu.vn/~tmtriet/" target="_blank" rel="noopener noreferrer">Assoc.&nbsp;Prof. Minh-Triet Tran</a>. <br>Thesis title: <em>Securing Digital Media through Deep Semantic Understanding and Analysis</em>.',
   },
   {
     timelineLabel: 'HCMUS · BSc',
@@ -37,7 +37,7 @@ export const educationEntries: EducationEntry[] = [
     degree: 'Bachelor of Science in Computer Science',
     degreeEmphasis: 'Honors Program',
     descHtml:
-      'Graduated rank 6/59. Supervised by <a href="https://www.fit.hcmus.edu.vn/~tmtriet/" target="_blank" rel="noopener noreferrer">Assoc.&nbsp;Prof. Minh-Triet Tran</a>. Defended undergraduate thesis with score 10.00; co-authored multiple papers during final-year research.',
+      'Graduated rank 6/59. Supervised by <a href="https://www.fit.hcmus.edu.vn/~tmtriet/" target="_blank" rel="noopener noreferrer">Assoc.&nbsp;Prof. Minh-Triet Tran</a>. Defended undergraduate thesis with score 10.00; co-authored multiple papers during final-year research. <br>Thesis title: <em>Fake News Analysis and Detection</em>.',
   },
   {
     timelineLabel: 'LQD HSGS · Mathematics',
