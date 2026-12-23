@@ -29,7 +29,7 @@ export const journalEntries: JournalEntry[] = [
   {
     date: 'Dec 21, 2026',
     kind: 'Milestone',
-    headHtml: 'Successfully defended Master\' thesis with title \'Securing Digital Media through Deep Semantic Understanding and Analysis\'',
+    headHtml: 'Successfully defended Master\' thesis with title \'Securing Digital Media through Deep Semantic Understanding and Analysis\' with score 9.46/10.00.',
     where: 'HCMUS · VN',
   },
   {
