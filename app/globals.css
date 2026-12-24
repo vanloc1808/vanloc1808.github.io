@@ -29,6 +29,10 @@
   --red: #ff7a6b;
   --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.45);
   --shadow-live: 0 0 8px #d6fb00;
+  /* text weight: pale ink on a dark ground carries thin strokes well */
+  --w-display: 300;
+  --w-text: 400;
+  --font-smoothing: antialiased;
 }
 
 /* ---------- tokens: light — pale-lime paper, teal ink; lime only as a fill ---------- */
@@ -53,6 +57,12 @@
   --red: #b3261e;
   --shadow-pop: 0 12px 40px rgba(7, 35, 40, 0.16);
   --shadow-live: 0 0 6px #8fae00;
+  /* Dark ink on pale paper reads thinner than pale ink on dark ground, and
+     Cormorant's hairlines nearly vanish at 300, so light steps text weights up
+     one and drops grayscale smoothing (which thins dark-on-light text on macOS). */
+  --w-display: 400;
+  --w-text: 500;
+  --font-smoothing: auto;
 }
 
 /* "system" follows the browser's prefers-color-scheme */
@@ -78,6 +88,9 @@
     --red: #b3261e;
     --shadow-pop: 0 12px 40px rgba(7, 35, 40, 0.16);
     --shadow-live: 0 0 6px #8fae00;
+    --w-display: 400;
+    --w-text: 500;
+    --font-smoothing: auto;
   }
 }
 
@@ -113,7 +126,8 @@ body {
   font-family: var(--font-serif);
   font-size: 17px;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  font-weight: var(--w-text);
+  -webkit-font-smoothing: var(--font-smoothing);
   text-rendering: optimizeLegibility;
   transition: background-color 200ms ease, color 200ms ease;
 }
@@ -212,17 +226,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ── Hero (home) ── */
 .vl-hero { padding: var(--s-6) 0 var(--s-7); border-bottom: 1px solid var(--rule); }
 .vl-hero__strip { display: flex; justify-content: space-between; gap: var(--s-3); padding-bottom: var(--s-4); border-bottom: 1px solid var(--gold-dim); }
-.vl-hero__name { font-family: var(--font-serif); font-weight: 300; font-size: clamp(56px, 9vw, 144px); line-height: 0.88; letter-spacing: -0.025em; margin: var(--s-6) 0 0; }
-.vl-hero__name em { font-weight: 400; }
-.vl-hero__sub { font-style: italic; font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; color: var(--fg-soft); max-width: 56ch; margin: var(--s-5) 0 0; }
+.vl-hero__name { font-family: var(--font-serif); font-weight: var(--w-display); font-size: clamp(56px, 9vw, 144px); line-height: 0.88; letter-spacing: -0.025em; margin: var(--s-6) 0 0; }
+.vl-hero__name em { font-weight: var(--w-text); }
+.vl-hero__sub { font-style: italic; font-weight: var(--w-display); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; color: var(--fg-soft); max-width: 56ch; margin: var(--s-5) 0 0; }
 .vl-hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 
 /* ── PageHeader (inner pages) ── */
 .vl-pagehead { padding: var(--s-6) 0 var(--s-7); border-bottom: 1px solid var(--rule); }
 .vl-pagehead__crumb { display: flex; gap: var(--s-3); }
-.vl-pagehead__title { font-family: var(--font-serif); font-weight: 300; font-size: clamp(56px, 9vw, 144px); line-height: 0.92; letter-spacing: -0.02em; margin: var(--s-4) 0 0; }
-.vl-pagehead__title em { font-weight: 400; }
-.vl-pagehead__dek { font-style: italic; font-weight: 300; font-size: clamp(18px, 2vw, 26px); line-height: 1.35; color: var(--fg-mute); max-width: 60ch; margin: var(--s-4) 0 0; }
+.vl-pagehead__title { font-family: var(--font-serif); font-weight: var(--w-display); font-size: clamp(56px, 9vw, 144px); line-height: 0.92; letter-spacing: -0.02em; margin: var(--s-4) 0 0; }
+.vl-pagehead__title em { font-weight: var(--w-text); }
+.vl-pagehead__dek { font-style: italic; font-weight: var(--w-display); font-size: clamp(18px, 2vw, 26px); line-height: 1.35; color: var(--fg-mute); max-width: 60ch; margin: var(--s-4) 0 0; }
 
 /* ── Section + SectionHead ── */
 .vl-section { padding: var(--section-pad) 0; border-bottom: 1px solid var(--rule); }
@@ -230,7 +244,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .vl-sectionhead { display: grid; grid-template-columns: var(--meta-col) minmax(0, 1fr); gap: var(--s-5); margin-bottom: var(--s-6); align-items: start; }
 .vl-sectionhead__eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-text); padding-top: 0.6em; }
 .vl-sectionhead__eyebrow::before { content: "§ "; color: var(--accent-text); }
-.vl-sectionhead h2 { font-family: var(--font-serif); font-weight: 300; font-size: clamp(30px, 3.5vw, 46px); line-height: 1.05; letter-spacing: -0.015em; max-width: 18ch; margin: 0; }
+.vl-sectionhead h2 { font-family: var(--font-serif); font-weight: var(--w-display); font-size: clamp(30px, 3.5vw, 46px); line-height: 1.05; letter-spacing: -0.015em; max-width: 18ch; margin: 0; }
 .vl-sectionhead h2 em { font-style: italic; color: var(--gold); }
 
 /* ── Entry: the one list row ── */
@@ -246,23 +260,23 @@ a.vl-entry:hover { background: var(--bg-elev); padding-inline: var(--s-3); }
 .vl-entry__sub { font-style: italic; font-size: 15px; line-height: 1.35; color: var(--fg-mute); }
 .vl-entry__title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
 .vl-entry__title em { font-style: italic; color: var(--gold); font-weight: 500; }
-.vl-entry__title .mute { color: var(--fg-mute); font-weight: 400; }
+.vl-entry__title .mute { color: var(--fg-mute); font-weight: var(--w-text); }
 .vl-entry__text { font-size: 17px; line-height: 1.5; color: var(--fg-soft); margin: var(--s-2) 0 0; max-width: 70ch; }
 .vl-entry__body .vl-tags { margin-top: var(--s-3); }
 .vl-entry__aside { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-mute); text-align: right; white-space: nowrap; }
 .vl-entry__arrow { font-family: var(--font-mono); font-size: 14px; color: var(--accent-text); transition: transform 150ms ease; display: inline-block; }
 a.vl-entry:hover .vl-entry__arrow { transform: translateX(3px); }
-.vl-entry__title--mono { font-family: var(--font-mono); font-weight: 400; font-size: 18px; letter-spacing: 0; }
+.vl-entry__title--mono { font-family: var(--font-mono); font-weight: var(--w-text); font-size: 18px; letter-spacing: 0; }
 .mute { color: var(--fg-mute); }
 .vl-entry--compact { padding: var(--s-3) 0; }
-.vl-entry--compact .vl-entry__title { font-weight: 400; font-size: 19.5px; line-height: 1.35; }
+.vl-entry--compact .vl-entry__title { font-weight: var(--w-text); font-size: 19.5px; line-height: 1.35; }
 
 /* ── NowGrid ── */
 .vl-nowgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--rule); }
 .vl-nowgrid__cell { padding: var(--s-4); border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: var(--s-3); }
 .vl-nowgrid__cell:first-child { padding-left: 0; }
 .vl-nowgrid__cell:last-child { border-right: 0; }
-.vl-nowgrid__cell h3 { font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; margin: 0; }
+.vl-nowgrid__cell h3 { font-family: var(--font-serif); font-weight: var(--w-text); font-style: italic; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; margin: 0; }
 .vl-nowgrid__cell h3 em { color: var(--gold); }
 .vl-nowgrid__cell .vl-meta { color: var(--gold-text); }
 
@@ -328,7 +342,7 @@ a.vl-entry:hover .vl-entry__arrow { transform: translateX(3px); }
 .vl-yearhead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: var(--s-5) 0 var(--s-3); border-top: 1px solid var(--gold-dim); }
 .vl-yearhead + .vl-list { border-top: 0; }
 .vl-yeargroup + .vl-yeargroup { margin-top: var(--s-6); }
-.vl-yearhead__year { margin: 0; font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(30px, 3.5vw, 46px); line-height: 1; color: var(--gold); }
+.vl-yearhead__year { margin: 0; font-family: var(--font-serif); font-style: italic; font-weight: var(--w-display); font-size: clamp(30px, 3.5vw, 46px); line-height: 1; color: var(--gold); }
 
 /* Entry extras */
 .vl-entry__venue { display: block; font-style: italic; font-size: 15px; line-height: 1.35; color: var(--fg-mute); margin-top: var(--s-1); }
@@ -350,7 +364,7 @@ a.vl-entry:hover .vl-entry__arrow { transform: translateX(3px); }
 /* Big quote / pitch */
 .vl-pitch { font-style: italic; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; color: var(--fg); margin: 0 0 var(--s-5); max-width: 30ch; }
 .vl-pitch em { color: var(--gold); }
-.vl-bignum { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(64px, 7vw, 96px); line-height: 1; color: var(--gold); margin: var(--s-3) 0; }
+.vl-bignum { font-family: var(--font-serif); font-style: italic; font-weight: var(--w-display); font-size: clamp(64px, 7vw, 96px); line-height: 1; color: var(--gold); margin: var(--s-3) 0; }
 
 /* Filter chips (journal) */
 .vl-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
@@ -385,7 +399,7 @@ a.vl-entry:hover .vl-entry__arrow { transform: translateX(3px); }
 /* Compact section head: eyebrow · short title · count */
 .vl-sectionhead--compact { grid-template-columns: var(--meta-col) minmax(0, 1fr) auto; margin-bottom: var(--s-4); align-items: baseline; }
 .vl-sectionhead--compact .vl-sectionhead__eyebrow { padding-top: 0; }
-.vl-sectionhead--compact h2 { font-size: clamp(24px, 2.4vw, 30px); max-width: none; font-weight: 400; }
+.vl-sectionhead--compact h2 { font-size: clamp(24px, 2.4vw, 30px); max-width: none; font-weight: var(--w-text); }
 .vl-sectionhead__count { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--fg-mute); }
 .vl-section--tight { padding: var(--s-6) 0; }
 
@@ -400,7 +414,7 @@ a.vl-entry:hover .vl-entry__arrow { transform: translateX(3px); }
 .vl-stat { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4) var(--s-4) var(--s-4) 0; border-right: 1px solid var(--rule); transition: background-color 150ms ease; }
 .vl-stat + .vl-stat { padding-left: var(--s-4); }
 .vl-stat:last-child { border-right: 0; }
-.vl-stat__num { font-family: var(--font-serif); font-weight: 300; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: var(--gold); }
+.vl-stat__num { font-family: var(--font-serif); font-weight: var(--w-display); font-size: clamp(48px, 5vw, 72px); line-height: 1; color: var(--gold); }
 .vl-stat__label { font-size: 18px; line-height: 1.3; color: var(--fg); }
 .vl-stat__more { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-text); margin-top: auto; }
 a.vl-stat:hover { background: var(--bg-elev); }
@@ -439,7 +453,7 @@ a.vl-card:hover { border-color: var(--accent); }
 .vl-card .vl-figure { border: 0; border-bottom: 1px solid var(--rule); }
 .vl-card__body { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); flex: 1; }
 .vl-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
-.vl-card__title { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.05; color: var(--gold); margin: 0; }
+.vl-card__title { font-family: var(--font-serif); font-style: italic; font-weight: var(--w-text); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.05; color: var(--gold); margin: 0; }
 .vl-card__title .mute { font-style: normal; font-size: 0.6em; }
 .vl-card__text { font-size: 17px; line-height: 1.5; color: var(--fg-soft); margin: 0; }
 .vl-card .vl-links { margin-top: auto; padding-top: var(--s-2); }
