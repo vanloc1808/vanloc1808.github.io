@@ -9,6 +9,17 @@ const MONTHS: Record<string, string> = {
   July: 'Jul', August: 'Aug', September: 'Sep', October: 'Oct', November: 'Nov', December: 'Dec',
 };
 
+/** Today's year and month (0–11) in ICT (GMT+7, no DST), whatever the server's own time zone. */
+export function ictToday(now: Date = new Date()): { year: number; month: number } {
+  const ict = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+  return { year: ict.getUTCFullYear(), month: ict.getUTCMonth() };
+}
+
+/** Magazine-style issue number, one per year: 2026 → "№ 026". */
+export function issueNumber(year: number): string {
+  return `№ ${String(year % 1000).padStart(3, '0')}`;
+}
+
 /** "July 7, 2026" → "Jul 7, 2026". */
 export function shortDate(date: string): string {
   return date.replace(/^([A-Z][a-z]+)/, (m) => MONTHS[m] ?? m);

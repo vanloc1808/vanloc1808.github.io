@@ -21,9 +21,9 @@ export const NAV_LINKS: NavLink[] = [
   { href: 'https://blog.nguyenvanloc.com', label: 'Blog', external: true },
 ];
 
-/** Editorial strip shown once, on the homepage hero. */
+/** Editorial strip shown once, on the homepage hero. The issue number before it follows the current year. */
 export const EDITORIAL = {
-  issueLabel: '№ 026 · The Practitioner Issue',
+  issueName: 'The Practitioner Issue',
   based: 'Ho Chi Minh City',
 } as const;
 
