@@ -10,7 +10,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Publication } from '@/data/publications';
 import type { Project } from '@/data/projects';
-import { shortDate } from '@/lib/format';
+import { ictToday, shortDate } from '@/lib/format';
 import { paperId, paperTitle } from '@/lib/papers';
 import CiteButton from './CiteButton';
 import { Entry, EntryList, Html, SmartLink, Tag } from './ui';
@@ -269,10 +269,10 @@ export function Highlights({ items }: { items: { num: string; label: string; hre
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "Apr 2026 — Present" → [start, end] as months since year 0. */
-function parsePeriod(period: string, now: Date): [number, number] {
+function parsePeriod(period: string, currentMonth: number): [number, number] {
   const [a, b] = period.split(/\s+—\s+/);
   const toMonth = (s: string) => {
-    if (/present/i.test(s)) return now.getFullYear() * 12 + now.getMonth();
+    if (/present/i.test(s)) return currentMonth;
     const [mon, year] = s.trim().split(/\s+/);
     return Number(year) * 12 + MONTHS.indexOf(mon.slice(0, 3));
   };
@@ -287,14 +287,14 @@ export interface TimelineRow {
 
 /** Year axis with every role and study as a bar; overlaps are visible at a glance. */
 export function Timeline({ rows, startYear, endYear }: { rows: TimelineRow[]; startYear: number; endYear: number }) {
-  const now = new Date();
+  const today = ictToday();
   const start = startYear * 12;
   const span = (endYear - startYear + 1) * 12;
   const years = Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i);
-  const currentEnd = now.getFullYear() * 12 + now.getMonth();
+  const currentEnd = today.year * 12 + today.month;
 
   const visible = rows
-    .map((r) => ({ ...r, range: parsePeriod(r.period, now) }))
+    .map((r) => ({ ...r, range: parsePeriod(r.period, currentEnd) }))
     .filter((r) => r.range[1] >= start);
 
   const bar = (r: (typeof visible)[number]) => {

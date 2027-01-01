@@ -5,6 +5,7 @@ import { peerReviewed, publications } from '@/data/publications';
 import { JOURNAL_TONES, journalEntries } from '@/data/journal';
 import { EDITORIAL, SITE } from '@/data/nav';
 import { personJsonLd } from '@/lib/agent';
+import { ictToday, issueNumber } from '@/lib/format';
 import { Highlights, PaperRowCompact, ProjectCard } from '@/components/display';
 import { Button, Entry, EntryList, Html, More, NowCell, NowGrid, Section, Tag } from '@/components/ui';
 
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
     types: { 'text/markdown': '/index.md' },
   },
 };
+
+/** Re-render hourly so the issue number follows the calendar without a redeploy. */
+export const revalidate = 3600;
 
 /* =========================================================
    HOME — introduce, show what's current, point onward.
@@ -48,7 +52,7 @@ export default function Home() {
       <section className="vl-hero">
         <div className="vl-shell">
           <div className="vl-hero__strip vl-meta">
-            <span>{EDITORIAL.issueLabel}</span>
+            <span>{issueNumber(ictToday().year)} · {EDITORIAL.issueName}</span>
             <span>
               <span className="vl-dot" aria-hidden="true" />
               &nbsp; {EDITORIAL.based}
